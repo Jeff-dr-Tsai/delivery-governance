@@ -1,4 +1,4 @@
-"""Generate v0.3 schemas and declarative test inputs, never governance results.
+"""Generate schemas and declarative test inputs for v0.3.0.
 
 This program describes fixtures explicitly. It does not implement a state machine.
 Expected values are reviewed contract assertions, not claimed observations.

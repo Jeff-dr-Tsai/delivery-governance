@@ -1,6 +1,6 @@
 # CLI and JSON contract
 
-The v0.3 CLI reads one JSON request from a file or standard input. It writes one JSON decision to standard output and diagnostics to standard error. Run these commands from the repository root with the [pinned toolchain](toolchain.md).
+The v0.3.0 CLI reads one JSON request from a file or standard input. It writes one JSON decision to standard output and diagnostics to standard error. Run these commands from the repository root with the [pinned toolchain](toolchain.md).
 
 ```sh
 lake exe delivery-governance validate --input examples/direct.json

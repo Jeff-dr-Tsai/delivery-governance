@@ -25,7 +25,7 @@ The operator establishes the association between the reviewed source, binary, ru
 
 ## Try a synthetic delivery
 
-For a demonstration only, run a locally reviewed v0.3 CLI against a bundled example from the skill directory. This assumes the executable is available as `delivery-governance`. Otherwise substitute its explicit path. Label the result as a demonstration and keep it separate from real evidence.
+For a demonstration only, run a locally reviewed v0.3.0 CLI against a bundled example from the skill directory. This assumes the executable is available as `delivery-governance`. Otherwise substitute its explicit path. Label the result as a demonstration and keep it separate from real evidence.
 
 ```text
 delivery-governance replay --input examples/normal-delivery.json

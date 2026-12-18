@@ -1,4 +1,4 @@
-"""Reproducible v0.3 acceptance gates; no governance logic is implemented here.
+"""Reproducible acceptance checks for v0.3.0.
 
 Formal acceptance requires an externally supplied, independently adopted spec
 baseline. --development continues independent checks after failures but can never

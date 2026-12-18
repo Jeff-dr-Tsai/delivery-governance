@@ -9,7 +9,7 @@ Copy the complete [skill directory](../skills/custom-delivery-governance/) from 
 To package just the committed skill, run this in the repository root. Use an unused output path outside the checkout.
 
 ```sh
-git archive --format=zip --prefix=custom-delivery-governance/ --output=../custom-delivery-governance.zip HEAD:skills/custom-delivery-governance
+git archive --format=zip --prefix=custom-delivery-governance/ --output=../custom-delivery-governance-v0.3.0.zip HEAD:skills/custom-delivery-governance
 ```
 
 The package does not contain a Lean executable, live credentials, adopted policy or project evidence.

@@ -1,4 +1,4 @@
-# Delivery Governance
+# Delivery Governance v0.3.0
 
 [繁體中文](README.zh-TW.md) · [Agent skill](docs/agent-skill.md) · [CLI reference](docs/contract-decisions.md) · [Verification](docs/verification.md) · [MIT](LICENSE)
 
@@ -8,7 +8,7 @@ This Lean 4 engine helps teams working with AI coding agents decide whether a ch
 
 A reviewer signs off. CI passes. A human approves the change. Then someone reruns CI on the same commit, and it passes again. The dashboard is green, but the approver saw the *first* run.
 
-Under this project's v0.3 policy, every newly accepted CI result clears the active approval, even when both runs pass. The approver must sign off on the new evidence before the change is eligible to merge. You can [read the Lean proof](DeliveryGovernance/Formal/Replay.lean#L50) or try the example below.
+Under this project's v0.3.0 policy, every newly accepted CI result clears the active approval, even when both runs pass. The approver must sign off on the new evidence before the change is eligible to merge. You can [read the Lean proof](DeliveryGovernance/Formal/Replay.lean#L50) or try the example below.
 
 ## Try the same delivery three ways
 

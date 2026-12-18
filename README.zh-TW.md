@@ -1,4 +1,4 @@
-# Delivery Governance｜原始碼交付治理
+# Delivery Governance v0.3.0｜原始碼交付治理
 
 [English](README.md) · [AI Agent Skill](docs/agent-skill.md) · [CLI 參考](docs/contract-decisions.md) · [驗證步驟](docs/verification.md) · [MIT 授權](LICENSE)
 
@@ -8,7 +8,7 @@
 
 審查通過，CI 也通過了，負責人據此核准合併。接著，有人在同一個 commit 上重跑 CI，結果依然通過。此時，畫面上的檢查項目全是綠色，但核准人看過的是第一次的執行結果。
 
-依本專案 v0.3 的規則，引擎每接受一筆新的 CI 終態，就會清除現有核准。即使兩次測試都通過，也需要人類針對新證據重新核准。這條規則有對應的 [Lean 證明](DeliveryGovernance/Formal/Replay.lean#L50)，也可以用下面的範例親自驗證。
+依本專案 v0.3.0 的規則，引擎每接受一筆新的 CI 終態，就會清除現有核准。即使兩次測試都通過，也需要人類針對新證據重新核准。這條規則有對應的 [Lean 證明](DeliveryGovernance/Formal/Replay.lean#L50)，也可以用下面的範例親自驗證。
 
 ## 同一次交付，三種重播結果
 
