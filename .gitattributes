@@ -1,0 +1,2 @@
+# Keep source and fixture bytes stable across platforms for SHA-256 baselines.
+* text=auto eol=lf

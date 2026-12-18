@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "delivery-governance/0.3",
+  "mode": "model",
+  "policy": {
+    "policyVersion": "example-v0.3",
+    "objectFormat": "sha1",
+    "actors": [
+      {
+        "id": "D",
+        "kind": "agent",
+        "roles": [
+          "Developer"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "agent",
+        "roles": [
+          "Reviewer"
+        ]
+      },
+      {
+        "id": "H",
+        "kind": "human",
+        "roles": [
+          "Reviewer",
+          "Approver"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "service",
+        "roles": [
+          "CI"
+        ]
+      },
+      {
+        "id": "K",
+        "kind": "service",
+        "roles": [
+          "Controller"
+        ]
+      }
+    ],
+    "requiredCiStream": {
+      "issuerId": "C",
+      "pipelineId": "required-build"
+    },
+    "requireDistinctReviewerAndApprover": false
+  },
+  "initial": {
+    "deliveryId": "delivery-001",
+    "repositoryId": "example-repository",
+    "developerId": "D",
+    "modelBaselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "events": [
+    {
+      "eventId": "e1",
+      "deliveryId": "delivery-001",
+      "actorId": "D",
+      "expectedRevision": 0,
+      "payload": {
+        "type": "Submit",
+        "newTarget": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "eventId": "e2",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 1,
+      "payload": {
+        "type": "StartReview",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "cccccccccccccccccccccccccccccccccccccccc",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        }
+      }
+    }
+  ]
+}

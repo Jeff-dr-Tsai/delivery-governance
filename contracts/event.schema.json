@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-governance.example/contracts/event.schema.json",
+  "title": "Accepted event input contract",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "allOf": [
+        {
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        {
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+        }
+      ]
+    },
+    "deliveryId": {
+      "type": "string",
+      "minLength": 1,
+      "allOf": [
+        {
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        {
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+        }
+      ]
+    },
+    "actorId": {
+      "type": "string",
+      "minLength": 1,
+      "allOf": [
+        {
+          "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        {
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+        }
+      ]
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "Submit"
+            },
+            "newTarget": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "newTarget"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "Resubmit"
+            },
+            "expectedOldScope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "newTarget": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "expectedOldScope",
+            "newTarget"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "StartReview"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            }
+          },
+          "required": [
+            "type",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "RecordFinding"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "finding": {
+              "$ref": "review.schema.json#/$defs/NewFindingInput"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ResolveFinding"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "findingId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "evidenceRef": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "findingId",
+            "evidenceRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "PassReview"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "reviewId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "evidenceRef": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "reviewId",
+            "evidenceRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "RejectReview"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "reviewId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "reviewId",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "PassCI"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "stream": {
+              "$ref": "review.schema.json#/$defs/CiStream"
+            },
+            "invocationId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "runOrdinal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evidenceRef": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "stream",
+            "invocationId",
+            "runOrdinal",
+            "evidenceRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "FailCI"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "stream": {
+              "$ref": "review.schema.json#/$defs/CiStream"
+            },
+            "invocationId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "runOrdinal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "evidenceRef": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "stream",
+            "invocationId",
+            "runOrdinal",
+            "evidenceRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "Approve"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "approvalId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "reviewRef": {
+              "$ref": "review.schema.json#/$defs/ReviewKey"
+            },
+            "ciRef": {
+              "$ref": "review.schema.json#/$defs/CiKey"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "approvalId",
+            "reviewRef",
+            "ciRef"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "RevokeApproval"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "approvalRef": {
+              "$ref": "review.schema.json#/$defs/ApprovalKey"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "approvalRef",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "Merge"
+            },
+            "scope": {
+              "$ref": "review.schema.json#/$defs/Scope"
+            },
+            "approvalRef": {
+              "$ref": "review.schema.json#/$defs/ApprovalKey"
+            }
+          },
+          "required": [
+            "type",
+            "scope",
+            "approvalRef"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "eventId",
+    "deliveryId",
+    "actorId",
+    "expectedRevision",
+    "payload"
+  ],
+  "additionalProperties": false
+}

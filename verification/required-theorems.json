@@ -1,0 +1,321 @@
+{
+  "schemaVersion": "delivery-governance/proof-manifest/0.3",
+  "requiredTheorems": [
+    {
+      "name": "DeliveryGovernance.mkInitialState_sound",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.applyEvent_sound",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.applyEvent_complete",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.applyEvent_deterministic",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.step_preserves_invariant",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.canMergeBool_correct",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-002",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.checkInvariant_correct",
+      "specClause": "16.1",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_safe",
+      "specClause": "16.2",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.replayEvents_reachable",
+      "specClause": "16.2",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.replayEvents_safe",
+      "specClause": "16.2",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.replayEvents_trace_exact",
+      "specClause": "16.2",
+      "invariantIds": [
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_attempt_mono",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-002"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_identity_preserved",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-002",
+        "INV-006",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_audit_prefix",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.runs_audit_length",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.runs_audit_strict_of_nonempty",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_findings_preserved",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-004",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_resolutions_prefix",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-004",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_usedIds_mono",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-005",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_ciHighWater_mono",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-005",
+        "INV-007"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.baseline_unchanged_without_merge",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-003"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.resubmit_invalidates_evidence",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-002",
+        "INV-005",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.accepted_ci_invalidates_approval",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-007"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.revoke_clears_approval",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.merged_absorbing",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-001",
+        "INV-003"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.reachable_from_merged_eq",
+      "specClause": "16.3",
+      "invariantIds": [
+        "INV-001",
+        "INV-003"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.active_evidence_provenance",
+      "specClause": "16.4",
+      "invariantIds": [
+        "INV-002",
+        "INV-005",
+        "INV-006",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.active_approval_provenance",
+      "specClause": "16.4",
+      "invariantIds": [
+        "INV-002",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.merged_evidence_history",
+      "specClause": "16.4",
+      "invariantIds": [
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.witness_direct",
+      "specClause": "16.5",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    },
+    {
+      "name": "DeliveryGovernance.witness_revalidation",
+      "specClause": "16.5",
+      "invariantIds": [
+        "INV-001",
+        "INV-002",
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "INV-006",
+        "INV-007",
+        "INV-008"
+      ]
+    }
+  ]
+}

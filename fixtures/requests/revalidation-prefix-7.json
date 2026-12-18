@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "delivery-governance/0.3",
+  "mode": "model",
+  "policy": {
+    "policyVersion": "example-v0.3",
+    "objectFormat": "sha1",
+    "actors": [
+      {
+        "id": "D",
+        "kind": "agent",
+        "roles": [
+          "Developer"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "agent",
+        "roles": [
+          "Reviewer"
+        ]
+      },
+      {
+        "id": "H",
+        "kind": "human",
+        "roles": [
+          "Reviewer",
+          "Approver"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "service",
+        "roles": [
+          "CI"
+        ]
+      },
+      {
+        "id": "K",
+        "kind": "service",
+        "roles": [
+          "Controller"
+        ]
+      }
+    ],
+    "requiredCiStream": {
+      "issuerId": "C",
+      "pipelineId": "required-build"
+    },
+    "requireDistinctReviewerAndApprover": false
+  },
+  "initial": {
+    "deliveryId": "delivery-001",
+    "repositoryId": "example-repository",
+    "developerId": "D",
+    "modelBaselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "events": [
+    {
+      "eventId": "e1",
+      "deliveryId": "delivery-001",
+      "actorId": "D",
+      "expectedRevision": 0,
+      "payload": {
+        "type": "Submit",
+        "newTarget": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "eventId": "e2",
+      "deliveryId": "delivery-001",
+      "actorId": "C",
+      "expectedRevision": 1,
+      "payload": {
+        "type": "PassCI",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "stream": {
+          "issuerId": "C",
+          "pipelineId": "required-build"
+        },
+        "invocationId": "q0",
+        "runOrdinal": 0,
+        "evidenceRef": "ci:q0"
+      }
+    },
+    {
+      "eventId": "e3",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 2,
+      "payload": {
+        "type": "StartReview",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        }
+      }
+    },
+    {
+      "eventId": "e4",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 3,
+      "payload": {
+        "type": "RecordFinding",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "finding": {
+          "findingId": "f1",
+          "severity": "P0",
+          "description": "修正授權檢查並提供驗證證據"
+        }
+      }
+    },
+    {
+      "eventId": "e5",
+      "deliveryId": "delivery-001",
+      "actorId": "H",
+      "expectedRevision": 4,
+      "payload": {
+        "type": "ResolveFinding",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "findingId": "f1",
+        "evidenceRef": "resolution:attempt-1"
+      }
+    },
+    {
+      "eventId": "e6",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 5,
+      "payload": {
+        "type": "RejectReview",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "reviewId": "rejection1",
+        "reason": "架構仍需重新審查"
+      }
+    },
+    {
+      "eventId": "e7",
+      "deliveryId": "delivery-001",
+      "actorId": "D",
+      "expectedRevision": 6,
+      "payload": {
+        "type": "Resubmit",
+        "expectedOldScope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "newTarget": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  ]
+}

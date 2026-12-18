@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-governance.example/contracts/delivery.schema.json",
+  "title": "ReplayRequest; snapshots are output-only",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "delivery-governance/0.3"
+    },
+    "mode": {
+      "const": "model"
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "initial": {
+      "$ref": "#/$defs/InitialInput"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "event.schema.json"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mode",
+    "policy",
+    "initial",
+    "events"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Policy": {
+      "type": "object",
+      "properties": {
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "objectFormat": {
+          "enum": [
+            "sha1",
+            "sha256"
+          ]
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "allOf": [
+                  {
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                  },
+                  {
+                    "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                  }
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "human",
+                  "agent",
+                  "service"
+                ]
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Developer",
+                    "Reviewer",
+                    "Approver",
+                    "CI",
+                    "Controller"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "roles"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "requiredCiStream": {
+          "$ref": "review.schema.json#/$defs/CiStream"
+        },
+        "requireDistinctReviewerAndApprover": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policyVersion",
+        "objectFormat",
+        "actors",
+        "requiredCiStream",
+        "requireDistinctReviewerAndApprover"
+      ],
+      "additionalProperties": false
+    },
+    "InitialInput": {
+      "type": "object",
+      "properties": {
+        "deliveryId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "repositoryId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "developerId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "modelBaselineCommit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "deliveryId",
+        "repositoryId",
+        "developerId",
+        "modelBaselineCommit"
+      ],
+      "additionalProperties": false
+    },
+    "State": {
+      "type": "object",
+      "properties": {
+        "deliveryId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "repositoryId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "developerId": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        "phase": {
+          "enum": [
+            "DEVELOPING",
+            "SUBMITTED",
+            "REVIEWING",
+            "CHANGES_REQUIRED",
+            "REVIEW_PASSED",
+            "MERGED"
+          ]
+        },
+        "modelBaselineCommit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+        },
+        "targetCommit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "review.schema.json#/$defs/Finding"
+          }
+        },
+        "activeReviewEvidence": {
+          "anyOf": [
+            {
+              "$ref": "review.schema.json#/$defs/ReviewEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activeCiEvidence": {
+          "anyOf": [
+            {
+              "$ref": "review.schema.json#/$defs/CiEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activeApprovalEvidence": {
+          "anyOf": [
+            {
+              "$ref": "review.schema.json#/$defs/ApprovalEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ciHighWater": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mergeRecord": {
+          "anyOf": [
+            {
+              "$ref": "review.schema.json#/$defs/MergeRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auditTrail": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "event": {
+                "$ref": "event.schema.json"
+              }
+            },
+            "required": [
+              "sequence",
+              "event"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "deliveryId",
+        "repositoryId",
+        "developerId",
+        "policyVersion",
+        "phase",
+        "modelBaselineCommit",
+        "targetCommit",
+        "attempt",
+        "findings",
+        "activeReviewEvidence",
+        "activeCiEvidence",
+        "activeApprovalEvidence",
+        "ciHighWater",
+        "mergeRecord",
+        "auditTrail"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "$ref": "review.schema.json#/$defs/Scope"
+    },
+    "Phase": {
+      "enum": [
+        "DEVELOPING",
+        "SUBMITTED",
+        "REVIEWING",
+        "CHANGES_REQUIRED",
+        "REVIEW_PASSED",
+        "MERGED"
+      ]
+    }
+  }
+}

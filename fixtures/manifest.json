@@ -1,0 +1,2375 @@
+{
+  "schemaVersion": "delivery-governance-fixtures/0.3",
+  "cases": [
+    {
+      "name": "empty",
+      "covers": [
+        "TC-P001"
+      ],
+      "input": "fixtures/requests/empty.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "DEVELOPING",
+        "summary.attempt": 0,
+        "summary.revision": 0
+      }
+    },
+    {
+      "name": "direct",
+      "covers": [
+        "TC-P002",
+        "TC-P004",
+        "TC-P013",
+        "TC-P014",
+        "A",
+        "H"
+      ],
+      "input": "fixtures/requests/direct.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "MERGED",
+        "summary.revision": 6,
+        "summary.attempt": 1,
+        "summary.canMerge": false,
+        "summary.modelBaselineCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "summary.currentScope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "state.activeReviewEvidence.sequence": 4,
+        "state.activeCiEvidence.sequence": 2,
+        "state.activeApprovalEvidence.sequence": 5,
+        "state.mergeRecord.mergeSequence": 6
+      }
+    },
+    {
+      "name": "revalidation",
+      "covers": [
+        "TC-P005",
+        "TC-P007",
+        "TC-P008",
+        "TC-P009",
+        "TC-P013",
+        "TC-P014",
+        "B",
+        "C",
+        "F",
+        "G",
+        "H"
+      ],
+      "input": "fixtures/requests/revalidation.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "MERGED",
+        "summary.revision": 15,
+        "summary.attempt": 2,
+        "summary.currentScope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 2,
+          "policyVersion": "example-v0.3"
+        },
+        "state.ciHighWater": 2,
+        "state.activeReviewEvidence.key": {
+          "reviewerId": "H",
+          "reviewId": "r2"
+        },
+        "state.activeCiEvidence.key": {
+          "stream": {
+            "issuerId": "C",
+            "pipelineId": "required-build"
+          },
+          "invocationId": "q2"
+        },
+        "state.activeApprovalEvidence.key": {
+          "approverId": "H",
+          "approvalId": "a2"
+        },
+        "state.findings.0.resolutions.0.scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "state.findings.0.resolutions.1.scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 2,
+          "policyVersion": "example-v0.3"
+        }
+      }
+    },
+    {
+      "name": "direct-prefix-1",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/direct-prefix-1.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "SUBMITTED",
+        "summary.revision": 1
+      }
+    },
+    {
+      "name": "direct-prefix-2",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/direct-prefix-2.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "SUBMITTED",
+        "summary.revision": 2
+      }
+    },
+    {
+      "name": "direct-prefix-3",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/direct-prefix-3.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEWING",
+        "summary.revision": 3
+      }
+    },
+    {
+      "name": "direct-prefix-4",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/direct-prefix-4.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "summary.revision": 4
+      }
+    },
+    {
+      "name": "direct-prefix-5",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/direct-prefix-5.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "summary.revision": 5
+      }
+    },
+    {
+      "name": "revalidation-prefix-6",
+      "covers": [
+        "TC-P007",
+        "TC-P008",
+        "G"
+      ],
+      "input": "fixtures/requests/revalidation-prefix-6.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "CHANGES_REQUIRED",
+        "summary.revision": 6,
+        "state.activeReviewEvidence": null,
+        "state.activeCiEvidence": null,
+        "state.activeApprovalEvidence": null,
+        "state.ciHighWater": 0
+      }
+    },
+    {
+      "name": "revalidation-prefix-7",
+      "covers": [
+        "TC-P007",
+        "TC-P008",
+        "G"
+      ],
+      "input": "fixtures/requests/revalidation-prefix-7.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "SUBMITTED",
+        "summary.revision": 7,
+        "state.activeReviewEvidence": null,
+        "state.activeCiEvidence": null,
+        "state.activeApprovalEvidence": null,
+        "state.ciHighWater": 0
+      }
+    },
+    {
+      "name": "revalidation-prefix-8",
+      "covers": [
+        "TC-P007",
+        "TC-P008",
+        "G"
+      ],
+      "input": "fixtures/requests/revalidation-prefix-8.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEWING",
+        "summary.revision": 8
+      }
+    },
+    {
+      "name": "revalidation-prefix-10",
+      "covers": [
+        "TC-P007",
+        "TC-P008",
+        "G"
+      ],
+      "input": "fixtures/requests/revalidation-prefix-10.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "summary.revision": 10
+      }
+    },
+    {
+      "name": "revalidation-prefix-13",
+      "covers": [
+        "TC-P007",
+        "TC-P008",
+        "G"
+      ],
+      "input": "fixtures/requests/revalidation-prefix-13.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "summary.revision": 13,
+        "state.activeApprovalEvidence": null
+      }
+    },
+    {
+      "name": "ci-during-review",
+      "covers": [
+        "TC-P003"
+      ],
+      "input": "fixtures/requests/ci-during-review.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEWING",
+        "state.ciHighWater": 1
+      }
+    },
+    {
+      "name": "ci-after-review",
+      "covers": [
+        "TC-P003"
+      ],
+      "input": "fixtures/requests/ci-after-review.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "state.ciHighWater": 1
+      }
+    },
+    {
+      "name": "same-stream-different-authorized-ci-actor",
+      "covers": [
+        "TC-P003",
+        "TC-P014",
+        "F",
+        "H",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/same-stream-different-authorized-ci-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "MERGED",
+        "summary.currentScope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "state.activeCiEvidence.reportedBy": "C2",
+        "state.activeCiEvidence.key": {
+          "stream": {
+            "issuerId": "C",
+            "pipelineId": "required-build"
+          },
+          "invocationId": "q0"
+        },
+        "state.auditTrail.1.event.actorId": "C2",
+        "state.mergeRecord.ciEvidenceRef": {
+          "stream": {
+            "issuerId": "C",
+            "pipelineId": "required-build"
+          },
+          "invocationId": "q0"
+        }
+      }
+    },
+    {
+      "name": "same-stream-different-authorized-ci-actor-fail",
+      "covers": [
+        "TC-P003",
+        "TC-N033",
+        "F",
+        "G",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/same-stream-different-authorized-ci-actor-fail.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED",
+        "state.activeApprovalEvidence": null,
+        "state.activeCiEvidence.reportedBy": "C2",
+        "state.activeCiEvidence.result": "fail",
+        "state.activeCiEvidence.key.stream": {
+          "issuerId": "C",
+          "pipelineId": "required-build"
+        },
+        "state.auditTrail.5.event.actorId": "C2",
+        "state.ciHighWater": 1
+      }
+    },
+    {
+      "name": "review-before-ci",
+      "covers": [
+        "TC-P004"
+      ],
+      "input": "fixtures/requests/review-before-ci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-failure-recovery",
+      "covers": [
+        "TC-P006",
+        "G"
+      ],
+      "input": "fixtures/requests/ci-failure-recovery.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "state.activeCiEvidence.key": {
+          "stream": {
+            "issuerId": "C",
+            "pipelineId": "required-build"
+          },
+          "invocationId": "q2"
+        },
+        "state.auditTrail.4.event.payload.type": "FailCI"
+      }
+    },
+    {
+      "name": "different-target-resubmit",
+      "covers": [
+        "TC-P008"
+      ],
+      "input": "fixtures/requests/different-target-resubmit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.attempt": 2,
+        "summary.targetCommit": "cccccccccccccccccccccccccccccccccccccccc"
+      }
+    },
+    {
+      "name": "p2-nonblocking",
+      "covers": [
+        "TC-P010"
+      ],
+      "input": "fixtures/requests/p2-nonblocking.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED"
+      }
+    },
+    {
+      "name": "p2-resolved",
+      "covers": [
+        "TC-P010"
+      ],
+      "input": "fixtures/requests/p2-resolved.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "state.findings.0.resolutions.0.resolvedBy": "H"
+      }
+    },
+    {
+      "name": "p3-nonblocking",
+      "covers": [
+        "TC-P010"
+      ],
+      "input": "fixtures/requests/p3-nonblocking.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.phase": "REVIEW_PASSED"
+      }
+    },
+    {
+      "name": "p3-resolved",
+      "covers": [
+        "TC-P010"
+      ],
+      "input": "fixtures/requests/p3-resolved.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "state.findings.0.resolutions.0.resolvedBy": "H"
+      }
+    },
+    {
+      "name": "revoke-reapprove",
+      "covers": [
+        "TC-P011",
+        "D"
+      ],
+      "input": "fixtures/requests/revoke-reapprove.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "distinct-allowed",
+      "covers": [
+        "TC-P012",
+        "F"
+      ],
+      "input": "fixtures/requests/distinct-allowed.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "sha256-direct",
+      "covers": [
+        "TC-P002"
+      ],
+      "input": "fixtures/requests/sha256-direct.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "summary.modelBaselineCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "name": "large-natural",
+      "covers": [
+        "TC-P013"
+      ],
+      "input": "fixtures/requests/large-natural.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "state.ciHighWater": 10000000000000000000000000000000000000123
+      }
+    },
+    {
+      "name": "missing-developer",
+      "covers": [
+        "TC-N001"
+      ],
+      "input": "fixtures/requests/missing-developer.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidInitialInput",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "developer-without-role",
+      "covers": [
+        "TC-N001"
+      ],
+      "input": "fixtures/requests/developer-without-role.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidInitialInput",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "agent-approver-policy",
+      "covers": [
+        "TC-N001"
+      ],
+      "input": "fixtures/requests/agent-approver-policy.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidPolicy",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-actor",
+      "covers": [
+        "TC-N003"
+      ],
+      "input": "fixtures/requests/duplicate-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidPolicy",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-role",
+      "covers": [
+        "TC-N003"
+      ],
+      "input": "fixtures/requests/duplicate-role.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidPolicy",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "empty-delivery-id",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/empty-delivery-id.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidIdentifier",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "short-commit",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/short-commit.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidCommit",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "commit-trailing-newline",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/commit-trailing-newline.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidCommit",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "commit-uppercase",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/commit-uppercase.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidCommit",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unicode-blank-id",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/unicode-blank-id.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidIdentifier",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "control-id",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/control-id.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidIdentifier",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "format-commit-mismatch",
+      "covers": [
+        "TC-N002"
+      ],
+      "input": "fixtures/requests/format-commit-mismatch.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidCommit",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "wrong-delivery",
+      "covers": [
+        "TC-N004"
+      ],
+      "input": "fixtures/requests/wrong-delivery.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "wrongDelivery",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-before-submit",
+      "covers": [
+        "TC-N005"
+      ],
+      "input": "fixtures/requests/ci-before-submit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "invalidPhase",
+        "failedEventIndex": 0,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "resolve-before-restart",
+      "covers": [
+        "TC-N005"
+      ],
+      "input": "fixtures/requests/resolve-before-restart.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "invalidPhase",
+        "failedEventIndex": 7,
+        "acceptedEventCount": 7
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-event",
+      "covers": [
+        "TC-N006"
+      ],
+      "input": "fixtures/requests/duplicate-event.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateEventId",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "revision-0",
+      "covers": [
+        "TC-N007"
+      ],
+      "input": "fixtures/requests/revision-0.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "revisionMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "revision-2",
+      "covers": [
+        "TC-N007"
+      ],
+      "input": "fixtures/requests/revision-2.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "revisionMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-actor",
+      "covers": [
+        "TC-N008"
+      ],
+      "input": "fixtures/requests/unknown-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unknownActor",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-human-actor",
+      "covers": [
+        "TC-N009"
+      ],
+      "input": "fixtures/requests/ci-human-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unauthorizedActor",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-unknown-actor",
+      "covers": [
+        "TC-N008",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/ci-unknown-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unknownActor",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-service-without-role",
+      "covers": [
+        "TC-N009",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/ci-service-without-role.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unauthorizedActor",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-agent-actor",
+      "covers": [
+        "TC-N009",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/ci-agent-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unauthorizedActor",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-nonservice-role-policy",
+      "covers": [
+        "TC-N001",
+        "TC-N009",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/ci-nonservice-role-policy.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidPolicy",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "wrong-developer",
+      "covers": [
+        "TC-N010"
+      ],
+      "input": "fixtures/requests/wrong-developer.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "wrongDeveloper",
+        "failedEventIndex": 0,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-startreview",
+      "covers": [
+        "TC-N011",
+        "F"
+      ],
+      "input": "fixtures/requests/self-startreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfReviewForbidden",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-recordfinding",
+      "covers": [
+        "TC-N011",
+        "F"
+      ],
+      "input": "fixtures/requests/self-recordfinding.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfReviewForbidden",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-resolvefinding",
+      "covers": [
+        "TC-N011",
+        "F"
+      ],
+      "input": "fixtures/requests/self-resolvefinding.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfReviewForbidden",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-passreview",
+      "covers": [
+        "TC-N011",
+        "F"
+      ],
+      "input": "fixtures/requests/self-passreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfReviewForbidden",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-rejectreview",
+      "covers": [
+        "TC-N011",
+        "F"
+      ],
+      "input": "fixtures/requests/self-rejectreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfReviewForbidden",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "self-approval",
+      "covers": [
+        "TC-N012",
+        "F"
+      ],
+      "input": "fixtures/requests/self-approval.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "selfApprovalForbidden",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "llm-approval",
+      "covers": [
+        "TC-N013",
+        "F"
+      ],
+      "input": "fixtures/requests/llm-approval.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "nonHumanApprover",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "distinct-required",
+      "covers": [
+        "TC-N014",
+        "F"
+      ],
+      "input": "fixtures/requests/distinct-required.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "distinctReviewerApproverRequired",
+        "failedEventIndex": 11,
+        "acceptedEventCount": 11
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-deliveryId",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-deliveryId.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-repositoryId",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-repositoryId.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-baselineCommit",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-baselineCommit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-targetCommit",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-targetCommit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-attempt",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-attempt.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "scope-policyVersion",
+      "covers": [
+        "TC-N015"
+      ],
+      "input": "fixtures/requests/scope-policyVersion.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 1,
+        "acceptedEventCount": 1
+      },
+      "checks": {}
+    },
+    {
+      "name": "submit-equals-baseline",
+      "covers": [
+        "TC-N016"
+      ],
+      "input": "fixtures/requests/submit-equals-baseline.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "targetEqualsBaseline",
+        "failedEventIndex": 0,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "resubmit-equals-baseline",
+      "covers": [
+        "TC-N016"
+      ],
+      "input": "fixtures/requests/resubmit-equals-baseline.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "targetEqualsBaseline",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-finding",
+      "covers": [
+        "TC-N018"
+      ],
+      "input": "fixtures/requests/duplicate-finding.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateFindingId",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "finding-not-found",
+      "covers": [
+        "TC-N019"
+      ],
+      "input": "fixtures/requests/finding-not-found.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "findingNotFound",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-resolution",
+      "covers": [
+        "TC-N020"
+      ],
+      "input": "fixtures/requests/duplicate-resolution.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateResolution",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "unresolved-p0",
+      "covers": [
+        "TC-N021",
+        "B"
+      ],
+      "input": "fixtures/requests/unresolved-p0.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unresolvedBlockers",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "unresolved-p1",
+      "covers": [
+        "TC-N021",
+        "B"
+      ],
+      "input": "fixtures/requests/unresolved-p1.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unresolvedBlockers",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "old-resolution",
+      "covers": [
+        "TC-N022",
+        "C"
+      ],
+      "input": "fixtures/requests/old-resolution.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "unresolvedBlockers",
+        "failedEventIndex": 8,
+        "acceptedEventCount": 8
+      },
+      "checks": {}
+    },
+    {
+      "name": "reject-key-reused",
+      "covers": [
+        "TC-N023",
+        "E"
+      ],
+      "input": "fixtures/requests/reject-key-reused.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateEvidenceId",
+        "failedEventIndex": 9,
+        "acceptedEventCount": 9
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-key-reused",
+      "covers": [
+        "TC-N024",
+        "E"
+      ],
+      "input": "fixtures/requests/ci-key-reused.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateEvidenceId",
+        "failedEventIndex": 7,
+        "acceptedEventCount": 7
+      },
+      "checks": {}
+    },
+    {
+      "name": "same-stream-ci-key-reused-by-another-actor",
+      "covers": [
+        "TC-N024",
+        "E",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/same-stream-ci-key-reused-by-another-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateEvidenceId",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "same-stream-stale-ci-ordinal-from-another-actor",
+      "covers": [
+        "TC-N026",
+        "E",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/same-stream-stale-ci-ordinal-from-another-actor.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "staleCiOrdinal",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "different-ci-actor-still-requires-fixed-stream",
+      "covers": [
+        "TC-N025",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/different-ci-actor-still-requires-fixed-stream.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "wrongCiStream",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "wrong-ci-stream",
+      "covers": [
+        "TC-N025"
+      ],
+      "input": "fixtures/requests/wrong-ci-stream.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "wrongCiStream",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "late-old-pass",
+      "covers": [
+        "TC-N026",
+        "E"
+      ],
+      "input": "fixtures/requests/late-old-pass.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "staleCiOrdinal",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "equal-ci-ordinal",
+      "covers": [
+        "TC-N026"
+      ],
+      "input": "fixtures/requests/equal-ci-ordinal.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "staleCiOrdinal",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "old-scope-high-ordinal",
+      "covers": [
+        "TC-N027",
+        "E"
+      ],
+      "input": "fixtures/requests/old-scope-high-ordinal.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "scopeMismatch",
+        "failedEventIndex": 7,
+        "acceptedEventCount": 7
+      },
+      "checks": {}
+    },
+    {
+      "name": "approve-before-review",
+      "covers": [
+        "TC-N028"
+      ],
+      "input": "fixtures/requests/approve-before-review.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "invalidPhase",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "approve-without-ci",
+      "covers": [
+        "TC-N028"
+      ],
+      "input": "fixtures/requests/approve-without-ci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "missingCi",
+        "failedEventIndex": 3,
+        "acceptedEventCount": 3
+      },
+      "checks": {}
+    },
+    {
+      "name": "approve-failed-ci",
+      "covers": [
+        "TC-N029"
+      ],
+      "input": "fixtures/requests/approve-failed-ci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "ciNotPassed",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "merge-failed-ci",
+      "covers": [
+        "TC-N029"
+      ],
+      "input": "fixtures/requests/merge-failed-ci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "ciNotPassed",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "approval-reviewRef",
+      "covers": [
+        "TC-N030"
+      ],
+      "input": "fixtures/requests/approval-reviewRef.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "evidenceReferenceMismatch",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "approval-ciRef",
+      "covers": [
+        "TC-N030"
+      ],
+      "input": "fixtures/requests/approval-ciRef.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "evidenceReferenceMismatch",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "approval-exists",
+      "covers": [
+        "TC-N031"
+      ],
+      "input": "fixtures/requests/approval-exists.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "approvalAlreadyExists",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "approval-key-reused",
+      "covers": [
+        "TC-N031",
+        "D"
+      ],
+      "input": "fixtures/requests/approval-key-reused.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "duplicateEvidenceId",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "revoke-other-human",
+      "covers": [
+        "TC-N032"
+      ],
+      "input": "fixtures/requests/revoke-other-human.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "notOriginalApprover",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "revoke-missing",
+      "covers": [
+        "TC-N032"
+      ],
+      "input": "fixtures/requests/revoke-missing.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "approvalNotFound",
+        "failedEventIndex": 4,
+        "acceptedEventCount": 4
+      },
+      "checks": {}
+    },
+    {
+      "name": "revoke-stale-ref",
+      "covers": [
+        "TC-N032"
+      ],
+      "input": "fixtures/requests/revoke-stale-ref.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "evidenceReferenceMismatch",
+        "failedEventIndex": 5,
+        "acceptedEventCount": 5
+      },
+      "checks": {}
+    },
+    {
+      "name": "merge-after-ci-update",
+      "covers": [
+        "TC-N033",
+        "G"
+      ],
+      "input": "fixtures/requests/merge-after-ci-update.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "approvalNotFound",
+        "failedEventIndex": 13,
+        "acceptedEventCount": 13
+      },
+      "checks": {}
+    },
+    {
+      "name": "ci-failure-clears-approval",
+      "covers": [
+        "TC-P003",
+        "TC-N033",
+        "G"
+      ],
+      "input": "fixtures/requests/ci-failure-clears-approval.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 0,
+        "decision": "ACCEPT",
+        "errorCode": null
+      },
+      "checks": {
+        "state.activeApprovalEvidence": null,
+        "state.activeReviewEvidence.key": {
+          "reviewerId": "L",
+          "reviewId": "r1"
+        },
+        "state.activeCiEvidence.result": "fail"
+      }
+    },
+    {
+      "name": "merge-after-resubmit",
+      "covers": [
+        "TC-N033"
+      ],
+      "input": "fixtures/requests/merge-after-resubmit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "invalidPhase",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-submit",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-submit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-passci",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-passci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-startreview",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-startreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-passreview",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-passreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-approve",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-approve.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-merge",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-merge.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-recordfinding",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-recordfinding.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-resolvefinding",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-resolvefinding.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-rejectreview",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-rejectreview.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-resubmit",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-resubmit.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-revokeapproval",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-revokeapproval.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "merged-failci",
+      "covers": [
+        "TC-N034",
+        "H"
+      ],
+      "input": "fixtures/requests/merged-failci.json",
+      "schemaValid": true,
+      "expected": {
+        "exit": 1,
+        "decision": "REJECT",
+        "errorCode": "alreadyMerged",
+        "failedEventIndex": 6,
+        "acceptedEventCount": 6
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-schemaVersion",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-schemaVersion.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-mode",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-mode.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "input-snapshot",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/input-snapshot.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "missing-policy-flag",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/missing-policy-flag.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "missing-revision",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/missing-revision.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-event-type",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-event-type.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-role",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-role.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-kind",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-kind.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "nat-negative",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/nat-negative.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "nat-fraction",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/nat-fraction.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "nat-boolean",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/nat-boolean.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "nat-null",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/nat-null.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "nat-string",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/nat-string.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-envelope-field",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-envelope-field.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "injected-createdBy",
+      "covers": [
+        "TC-N017",
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/injected-createdBy.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "injected-resolutions",
+      "covers": [
+        "TC-N017",
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/injected-resolutions.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "injected-sequence",
+      "covers": [
+        "TC-N017",
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/injected-sequence.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "injected-ci-reportedBy",
+      "covers": [
+        "TC-N017",
+        "TC-N035",
+        "DG-R01"
+      ],
+      "input": "fixtures/requests/injected-ci-reportedBy.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unknown-severity",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unknown-severity.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "unicode-blank-description",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/unicode-blank-description.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "schemaMismatch",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "empty-revoke-reason",
+      "covers": [
+        "TC-N032",
+        "TC-N035"
+      ],
+      "input": "fixtures/requests/empty-revoke-reason.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "emptyReason",
+        "failedEventIndex": null,
+        "acceptedEventCount": 0
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-top",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/raw/duplicate-top.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidJson",
+        "acceptedEventCount": 0,
+        "failedEventIndex": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-nested",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/raw/duplicate-nested.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidJson",
+        "acceptedEventCount": 0,
+        "failedEventIndex": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "duplicate-escaped",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/raw/duplicate-escaped.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidJson",
+        "acceptedEventCount": 0,
+        "failedEventIndex": null
+      },
+      "checks": {}
+    },
+    {
+      "name": "invalid-syntax",
+      "covers": [
+        "TC-N035"
+      ],
+      "input": "fixtures/raw/invalid-syntax.json",
+      "schemaValid": false,
+      "expected": {
+        "exit": 2,
+        "decision": "REJECT",
+        "errorCode": "invalidJson",
+        "acceptedEventCount": 0,
+        "failedEventIndex": null
+      },
+      "checks": {}
+    }
+  ],
+  "coreOnlyObligations": [
+    "Full input-state equality on rejection",
+    "Raw DEVELOPING/attempt=7 returns invalidInternalState",
+    "Missing Review in a raw REVIEW_PASSED state",
+    "Resolve proof provenance"
+  ]
+}

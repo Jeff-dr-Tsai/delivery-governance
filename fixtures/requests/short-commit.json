@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "delivery-governance/0.3",
+  "mode": "model",
+  "policy": {
+    "policyVersion": "example-v0.3",
+    "objectFormat": "sha1",
+    "actors": [
+      {
+        "id": "D",
+        "kind": "agent",
+        "roles": [
+          "Developer"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "agent",
+        "roles": [
+          "Reviewer"
+        ]
+      },
+      {
+        "id": "H",
+        "kind": "human",
+        "roles": [
+          "Reviewer",
+          "Approver"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "service",
+        "roles": [
+          "CI"
+        ]
+      },
+      {
+        "id": "K",
+        "kind": "service",
+        "roles": [
+          "Controller"
+        ]
+      }
+    ],
+    "requiredCiStream": {
+      "issuerId": "C",
+      "pipelineId": "required-build"
+    },
+    "requireDistinctReviewerAndApprover": false
+  },
+  "initial": {
+    "deliveryId": "delivery-001",
+    "repositoryId": "example-repository",
+    "developerId": "D",
+    "modelBaselineCommit": "abcdef"
+  },
+  "events": []
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "custom-delivery-governance/trust/1",
+  "status": "PROPOSED",
+  "adoptedBy": null,
+  "testOnly": false,
+  "repository": {
+    "id": "REPLACE_WITH_EXTERNALLY_VERIFIED_REPOSITORY_ID",
+    "root": "ABSOLUTE_PATH_TO_GOVERNED_REPOSITORY_OR_EXPORT"
+  },
+  "policy": {
+    "path": "ABSOLUTE_PATH_TO_EXTERNAL_POLICY_JSON",
+    "sha256": "REPLACE_WITH_INDEPENDENTLY_ADOPTED_POLICY_SHA256"
+  },
+  "engine": {
+    "path": "ABSOLUTE_PATH_TO_ADOPTED_ENGINE_EXECUTABLE",
+    "sha256": "REPLACE_WITH_ADOPTED_EXECUTABLE_SHA256",
+    "programCommit": "REPLACE_WITH_FULL_ENGINE_PROGRAM_COMMIT",
+    "sourceArtifactDigest": "REPLACE_WITH_ACCEPTED_ENGINE_SOURCE_DIGEST",
+    "acceptanceReceipt": {
+      "path": "ABSOLUTE_PATH_TO_EXTERNAL_ACCEPTANCE_RECEIPT_JSON",
+      "sha256": "REPLACE_WITH_INDEPENDENTLY_PINNED_RECEIPT_SHA256"
+    }
+  },
+  "limits": {
+    "timeoutSeconds": 60
+  }
+}

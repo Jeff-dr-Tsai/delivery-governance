@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-governance.example/contracts/decision.schema.json",
+  "title": "CLI decision output contract",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "delivery-governance/0.3"
+    },
+    "mode": {
+      "const": "model"
+    },
+    "command": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "ACCEPT",
+        "REJECT"
+      ]
+    },
+    "errorCode": {
+      "anyOf": [
+        {
+          "enum": [
+            "invalidCliArguments",
+            "inputReadError",
+            "invalidJson",
+            "duplicateJsonKey",
+            "schemaMismatch",
+            "invalidIdentifier",
+            "invalidCommit",
+            "invalidPolicy",
+            "invalidInitialInput",
+            "alreadyMerged",
+            "wrongDelivery",
+            "unknownActor",
+            "duplicateEventId",
+            "revisionMismatch",
+            "invalidPhase",
+            "scopeMismatch",
+            "unauthorizedActor",
+            "wrongDeveloper",
+            "selfReviewForbidden",
+            "selfApprovalForbidden",
+            "nonHumanApprover",
+            "distinctReviewerApproverRequired",
+            "duplicateFindingId",
+            "findingNotFound",
+            "duplicateResolution",
+            "unresolvedBlockers",
+            "targetEqualsBaseline",
+            "duplicateEvidenceId",
+            "wrongCiStream",
+            "staleCiOrdinal",
+            "emptyReason",
+            "missingReview",
+            "missingCi",
+            "ciNotPassed",
+            "evidenceReferenceMismatch",
+            "approvalAlreadyExists",
+            "approvalNotFound",
+            "notOriginalApprover",
+            "invalidInternalState",
+            "internalInvariantFailure",
+            "internalError"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failedEventIndex": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eventId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "allOf": [
+            {
+              "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "acceptedEventCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invariant": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_CHECKED"
+          ]
+        },
+        "checkedIds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "INV-001",
+              "INV-002",
+              "INV-003",
+              "INV-004",
+              "INV-005",
+              "INV-006",
+              "INV-007",
+              "INV-008"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "checkedIds"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "deliveryId": {
+              "type": "string",
+              "minLength": 1,
+              "allOf": [
+                {
+                  "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                {
+                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                }
+              ]
+            },
+            "phase": {
+              "enum": [
+                "DEVELOPING",
+                "SUBMITTED",
+                "REVIEWING",
+                "CHANGES_REQUIRED",
+                "REVIEW_PASSED",
+                "MERGED"
+              ]
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "modelBaselineCommit": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+            },
+            "targetCommit": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "currentScope": {
+              "anyOf": [
+                {
+                  "$ref": "review.schema.json#/$defs/Scope"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "canMerge": {
+              "type": "boolean"
+            },
+            "mergeRecord": {
+              "anyOf": [
+                {
+                  "$ref": "review.schema.json#/$defs/MergeRecord"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "deliveryId",
+            "phase",
+            "attempt",
+            "revision",
+            "modelBaselineCommit",
+            "targetCommit",
+            "currentScope",
+            "canMerge",
+            "mergeRecord"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "anyOf": [
+        {
+          "$ref": "delivery.schema.json#/$defs/State"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "mode",
+    "command",
+    "decision",
+    "errorCode",
+    "failedEventIndex",
+    "eventId",
+    "acceptedEventCount",
+    "invariant",
+    "summary",
+    "state"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ACCEPT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "errorCode": {
+            "type": "null"
+          },
+          "failedEventIndex": {
+            "type": "null"
+          },
+          "eventId": {
+            "type": "null"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "deliveryId": {
+                "type": "string",
+                "minLength": 1,
+                "allOf": [
+                  {
+                    "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                  },
+                  {
+                    "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+(?![\\s\\S])"
+                  }
+                ]
+              },
+              "phase": {
+                "enum": [
+                  "DEVELOPING",
+                  "SUBMITTED",
+                  "REVIEWING",
+                  "CHANGES_REQUIRED",
+                  "REVIEW_PASSED",
+                  "MERGED"
+                ]
+              },
+              "attempt": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "modelBaselineCommit": {
+                "type": "string",
+                "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+              },
+              "targetCommit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})(?![\\s\\S])"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "currentScope": {
+                "anyOf": [
+                  {
+                    "$ref": "review.schema.json#/$defs/Scope"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "canMerge": {
+                "type": "boolean"
+              },
+              "mergeRecord": {
+                "anyOf": [
+                  {
+                    "$ref": "review.schema.json#/$defs/MergeRecord"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "deliveryId",
+              "phase",
+              "attempt",
+              "revision",
+              "modelBaselineCommit",
+              "targetCommit",
+              "currentScope",
+              "canMerge",
+              "mergeRecord"
+            ],
+            "additionalProperties": false
+          },
+          "invariant": {
+            "properties": {
+              "status": {
+                "const": "PASS"
+              },
+              "checkedIds": {
+                "minItems": 8
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "errorCode": {
+            "enum": [
+              "invalidCliArguments",
+              "inputReadError",
+              "invalidJson",
+              "duplicateJsonKey",
+              "schemaMismatch",
+              "invalidIdentifier",
+              "invalidCommit",
+              "invalidPolicy",
+              "invalidInitialInput",
+              "alreadyMerged",
+              "wrongDelivery",
+              "unknownActor",
+              "duplicateEventId",
+              "revisionMismatch",
+              "invalidPhase",
+              "scopeMismatch",
+              "unauthorizedActor",
+              "wrongDeveloper",
+              "selfReviewForbidden",
+              "selfApprovalForbidden",
+              "nonHumanApprover",
+              "distinctReviewerApproverRequired",
+              "duplicateFindingId",
+              "findingNotFound",
+              "duplicateResolution",
+              "unresolvedBlockers",
+              "targetEqualsBaseline",
+              "duplicateEvidenceId",
+              "wrongCiStream",
+              "staleCiOrdinal",
+              "emptyReason",
+              "missingReview",
+              "missingCi",
+              "ciNotPassed",
+              "evidenceReferenceMismatch",
+              "approvalAlreadyExists",
+              "approvalNotFound",
+              "notOriginalApprover",
+              "invalidInternalState",
+              "internalInvariantFailure",
+              "internalError"
+            ]
+          },
+          "summary": {
+            "type": "null"
+          },
+          "state": {
+            "type": "null"
+          },
+          "invariant": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "FAIL",
+                  "NOT_CHECKED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "validate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ACCEPT"
+          },
+          "command": {
+            "enum": [
+              "demo",
+              "replay"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "$ref": "delivery.schema.json#/$defs/State"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "errorCode": {
+            "const": "internalInvariantFailure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "invariant": {
+            "properties": {
+              "status": {
+                "const": "FAIL"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

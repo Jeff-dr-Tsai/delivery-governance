@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "unknown",
+  "mode": "model",
+  "policy": {
+    "policyVersion": "example-v0.3",
+    "objectFormat": "sha1",
+    "actors": [
+      {
+        "id": "D",
+        "kind": "agent",
+        "roles": [
+          "Developer"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "agent",
+        "roles": [
+          "Reviewer"
+        ]
+      },
+      {
+        "id": "H",
+        "kind": "human",
+        "roles": [
+          "Reviewer",
+          "Approver"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "service",
+        "roles": [
+          "CI"
+        ]
+      },
+      {
+        "id": "K",
+        "kind": "service",
+        "roles": [
+          "Controller"
+        ]
+      }
+    ],
+    "requiredCiStream": {
+      "issuerId": "C",
+      "pipelineId": "required-build"
+    },
+    "requireDistinctReviewerAndApprover": false
+  },
+  "initial": {
+    "deliveryId": "delivery-001",
+    "repositoryId": "example-repository",
+    "developerId": "D",
+    "modelBaselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "events": [
+    {
+      "eventId": "e1",
+      "deliveryId": "delivery-001",
+      "actorId": "D",
+      "expectedRevision": 0,
+      "payload": {
+        "type": "Submit",
+        "newTarget": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "eventId": "e2",
+      "deliveryId": "delivery-001",
+      "actorId": "C",
+      "expectedRevision": 1,
+      "payload": {
+        "type": "PassCI",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "stream": {
+          "issuerId": "C",
+          "pipelineId": "required-build"
+        },
+        "invocationId": "q0",
+        "runOrdinal": 0,
+        "evidenceRef": "ci:q0"
+      }
+    },
+    {
+      "eventId": "e3",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 2,
+      "payload": {
+        "type": "StartReview",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        }
+      }
+    },
+    {
+      "eventId": "e4",
+      "deliveryId": "delivery-001",
+      "actorId": "L",
+      "expectedRevision": 3,
+      "payload": {
+        "type": "PassReview",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "reviewId": "r1",
+        "evidenceRef": "review:r1"
+      }
+    },
+    {
+      "eventId": "e5",
+      "deliveryId": "delivery-001",
+      "actorId": "H",
+      "expectedRevision": 4,
+      "payload": {
+        "type": "Approve",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "approvalId": "a1",
+        "reviewRef": {
+          "reviewerId": "L",
+          "reviewId": "r1"
+        },
+        "ciRef": {
+          "stream": {
+            "issuerId": "C",
+            "pipelineId": "required-build"
+          },
+          "invocationId": "q0"
+        }
+      }
+    },
+    {
+      "eventId": "e6",
+      "deliveryId": "delivery-001",
+      "actorId": "K",
+      "expectedRevision": 5,
+      "payload": {
+        "type": "Merge",
+        "scope": {
+          "deliveryId": "delivery-001",
+          "repositoryId": "example-repository",
+          "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "targetCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "attempt": 1,
+          "policyVersion": "example-v0.3"
+        },
+        "approvalRef": {
+          "approverId": "H",
+          "approvalId": "a1"
+        }
+      }
+    }
+  ]
+}
